@@ -1,0 +1,41 @@
+[project]
+name = "re-served"
+version = "0.1.0"
+description = "Restaurant table bookings and kitchen tickets on AWS: CDK, FastAPI and an SQS worker on ECS Fargate."
+requires-python = "==3.13.*"
+dependencies = [
+    "boto3>=1.44.14",
+    "fastapi>=0.165.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic-settings>=2.16.3",
+    "pyjwt[crypto]>=2.15.1",
+    "redis>=8.2.0",
+    "sqlalchemy>=2,<3",
+    "tzdata>=2026.6",
+    "uvicorn>=0.55.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "aws-cdk-lib>=2.278.0",
+    "constructs>=10.8.1",
+    "fakeredis>=2.41.0",
+    "httpx>=0.29.0",
+    "moto[sqs]>=5.2.6",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
