@@ -1,0 +1,2 @@
+provider: bedrock
+model: global.openai.gpt-5.6-sol
